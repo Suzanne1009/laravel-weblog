@@ -29,8 +29,11 @@
                     <td class="border border-gray-300 p-3 whitespace-nowrap">
                         {{ $article->created_at }}
                     </td>
-                    <td>
-                        <a href=" {{ route('article.show', $article->id) }}">Show</a>
+                    <td class="px-4 py-3">
+                        <a href="{{ route('articles.show', $article->id) }}"
+                            class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg shadow-sm hover:shadow-md transition duration-200">
+                            Show
+                        </a>
                     </td>
                 </tr>
                 @endforeach

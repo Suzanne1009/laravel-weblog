@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreItemRequest;
 use App\Models\Article;
 use Illuminate\Http\Request;
+use Illuminate\Session\Store;
 
 class ArticleController extends Controller
 {
@@ -21,15 +23,23 @@ class ArticleController extends Controller
      */
     public function create()
     {
-        //
+        return view('articles.create');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreItemRequest $request)
     {
-        //
+        $validated = $request->validated();
+
+        $article = new Article();
+
+        $article->title = $validated['title'];
+        $article->body = $validated['body'];
+        $article->save();
+
+        return redirect()->route('articles.index');
     }
 
     /**
@@ -37,7 +47,7 @@ class ArticleController extends Controller
      */
     public function show(Article $article)
     {
-        return $article;
+        return view('articles.show', compact('article'));
     }
 
     /**
